@@ -1,0 +1,78 @@
+/* ===================================================================
+   tokens.css — 设计令牌
+   方向：学术刊物 / 试卷批注（Editorial）
+   暖纸底 + 墨黑字 + 单一朱红强调；衬线展示字 + 无衬线正文 + 等宽数据
+   =================================================================== */
+
+:root {
+  /* —— 纸张与墨色 —— */
+  --paper:        #f2ece1;   /* 底色：暖纸 */
+  --paper-2:      #eae2d2;   /* 抬升表面：卡片 */
+  --paper-3:      #e2d8c5;   /* 凹陷 / 输入框 */
+  --ink:          #17150f;   /* 正文：暖调近黑，不用纯黑 */
+  --ink-2:        #3d3830;
+  --ink-3:        #786f60;
+  --rule:         #cfc4ad;   /* 分割线（发丝线） */
+  --rule-strong:  #a9a08c;
+
+  /* —— 强调色：只给关键动作（朱红 = 批改红） —— */
+  --accent:       #b3271e;
+  --accent-ink:   #7d1a13;
+  --accent-wash:  rgba(179, 39, 30, 0.09);
+
+  /* —— 状态色（同时配文字/图标，不只靠颜色） —— */
+  --ok:           #2f6046;
+  --ok-wash:      rgba(47, 96, 70, 0.10);
+  --warn:         #8a6416;
+  --warn-wash:    rgba(138, 100, 22, 0.12);
+  --err:          #a32b23;
+  --err-wash:     rgba(163, 43, 35, 0.10);
+
+  /* —— 字体 —— */
+  --font-display: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+  --font-body:    "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono:    "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+
+  /* —— 字阶（1.25 比例，中文另调行高） —— */
+  --fs-xs:   11px;
+  --fs-sm:   12.5px;
+  --fs-base: 15px;
+  --fs-md:   17px;
+  --fs-lg:   22px;
+  --fs-xl:   30px;
+  --fs-2xl:  44px;
+  --fs-3xl:  72px;
+  --lh-body: 1.78;
+  --lh-tight: 1.06;
+
+  /* —— 间距梯度 —— */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 72px;
+
+  /* —— 形状与阴影（阴影带纸色，不用纯黑） —— */
+  --r-sm: 2px;
+  --r-md: 2px;
+  --r-lg: 2px;
+  /* 纸面世界不堆阴影：只在浮层（原文抽屉、轻提示）用一层 */
+  --shadow-1: 0 1px 0 rgba(60, 48, 30, 0.10);
+  --shadow-2: 0 6px 20px rgba(60, 48, 30, 0.13);
+  --shadow-3: 0 24px 60px rgba(45, 36, 22, 0.20);
+  --rule-hair: rgba(23, 21, 15, 0.16);   /* 比 --rule 更细的一道 */
+
+  /* —— 动效 —— */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 160ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+
+  /* —— 构成 —— */
+  --rail-w: 208px;
+  --dock-w: 336px;
+  --shell-max: 1560px;
+}

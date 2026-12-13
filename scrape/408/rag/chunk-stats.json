@@ -1,0 +1,29 @@
+{
+  "chunk_total": 28,
+  "total_chars": 21737,
+  "total_est_tokens": 14978,
+  "char_min": 321,
+  "char_median": 810,
+  "char_max": 1023,
+  "over_max": 0,
+  "under_300": 0,
+  "by_subject": {
+    "数据结构": 8,
+    "计算机组成原理": 7,
+    "操作系统": 5,
+    "计算机网络": 5,
+    "通用": 3
+  },
+  "by_doc_type": {
+    "syllabus": 9,
+    "exam_points": 16,
+    "strategy": 3
+  },
+  "by_topic_type": {
+    "scope": 9,
+    "concept": 3,
+    "code": 2,
+    "calculation": 11,
+    "strategy": 3
+  }
+}

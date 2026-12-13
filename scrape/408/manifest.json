@@ -1,0 +1,151 @@
+{
+  "collection": "408 知识库（公开来源采集）",
+  "generated_at": "2026-12-10T19:34:00+08:00",
+  "workspace": "C:/Users/21910/WorkBuddy/2026-12-10-19-19-42/scrape/408",
+  "purpose": "作为 408 RAG 知识回答助手的外部公开语料，供概念答疑与考点定位检索使用",
+  "license_note": "仅收录公开可访问页面的考点结构与知识点条目，用于个人学习与研究；不包含教材全文、付费内容或需授权内容；对外分发前请自行核对各来源的转载与使用条款",
+  "total_files": 9,
+  "total_chars": 18557,
+  "documents": [
+    {
+      "file": "01-考纲-数据结构.md",
+      "subject": "数据结构",
+      "type": "syllabus",
+      "chars": 1490,
+      "source_url": "https://kaoyan.xdf.cn/202511/15003718.html",
+      "source_title": "2026年计算机学科综合专业基础综合考试（408）大纲",
+      "fetch_method": "内置抓取（WebFetch）",
+      "status": "success",
+      "knowledge_points_hint": "7 章：基本概念/线性表/栈队列数组/树与二叉树/图/查找/排序",
+      "suggested_chunking": "按章切分，每章 1 片；条目短，可合并同章小节"
+    },
+    {
+      "file": "02-考纲-计算机组成原理.md",
+      "subject": "计算机组成原理",
+      "type": "syllabus",
+      "chars": 2206,
+      "source_url": "https://kaoyan.xdf.cn/202511/15003718.html",
+      "source_title": "2026年计算机学科综合专业基础综合考试（408）大纲",
+      "fetch_method": "内置抓取（WebFetch）",
+      "status": "success",
+      "knowledge_points_hint": "6 章：系统概述/数据表示与运算/存储层次/指令系统/CPU/总线与IO",
+      "suggested_chunking": "按章 + 节切分（Cache、虚拟存储器、流水线建议独立成片）"
+    },
+    {
+      "file": "03-考纲-操作系统.md",
+      "subject": "操作系统",
+      "type": "syllabus",
+      "chars": 2074,
+      "source_url": "https://kaoyan.xdf.cn/202511/15003718.html",
+      "source_title": "2026年计算机学科综合专业基础综合考试（408）大纲",
+      "fetch_method": "内置抓取（WebFetch）",
+      "status": "success",
+      "knowledge_points_hint": "5 章：基础/进程管理/内存管理/文件管理/IO 管理",
+      "suggested_chunking": "按章切分；进程同步与内存管理各自成片（计算题高频）"
+    },
+    {
+      "file": "04-考纲-计算机网络.md",
+      "subject": "计算机网络",
+      "type": "syllabus",
+      "chars": 2072,
+      "source_url": "https://kaoyan.xdf.cn/202511/15003718.html",
+      "source_title": "2026年计算机学科综合专业基础综合考试（408）大纲",
+      "fetch_method": "内置抓取（WebFetch）",
+      "status": "success",
+      "knowledge_points_hint": "6 章：概述/物理层/数据链路层/网络层/传输层/应用层",
+      "suggested_chunking": "按层切分；子网划分、TCP 拥塞控制单独成片"
+    },
+    {
+      "file": "05-考点-数据结构高频易错地图.md",
+      "subject": "数据结构",
+      "type": "exam_points",
+      "chars": 4787,
+      "source_url": "https://yangxiaoming.online/post/article-159",
+      "source_title": "2028 计算机 408 考研：数据结构全模块考点地图",
+      "source_published": "2026-11-28",
+      "fetch_method": "内置抓取（WebFetch）",
+      "status": "success",
+      "knowledge_points_hint": "8 模块考频权重 + 高频/难点/易错点 + 第 41 题答题套路",
+      "suggested_chunking": "按模块（八个 H3）切分，保留 LaTeX 公式原串",
+      "notes": "含 LaTeX 公式，解析与分片时须保留原串并与解释文字同片"
+    },
+    {
+      "file": "06-考点-计算机组成原理重难点.md",
+      "subject": "计算机组成原理",
+      "type": "exam_points",
+      "chars": 2926,
+      "source_urls": [
+        "https://mtoutiao.xdf.cn/www/294/202611/15490176.html",
+        "https://www.xdf.cn/274/202610/15460268.html"
+      ],
+      "source_title": "计算机组成原理重难点怎么攻克 / 408 组成原理和操作系统怎么复习",
+      "fetch_method": "内置抓取（WebFetch）",
+      "status": "success（2/2）",
+      "knowledge_points_hint": "六章解题口径 + 常见误区问答 + 与操作系统的交叉点",
+      "suggested_chunking": "按六章小节切分"
+    },
+    {
+      "file": "07-考点-操作系统核心考点与难点.md",
+      "subject": "操作系统",
+      "type": "exam_points",
+      "chars": 2511,
+      "source_urls": [
+        "https://www.xdf.cn/274/202610/15460268.html",
+        "https://mtoutiao.xdf.cn/kaoyan/202608/15357284.html"
+      ],
+      "source_title": "408 组成原理和操作系统怎么复习 / 408 各科目重难点梳理",
+      "fetch_method": "内置抓取（WebFetch）",
+      "status": "success（2/2）",
+      "knowledge_points_hint": "核心考点清单 + PV 操作通用流程 + 高频题型速查表",
+      "suggested_chunking": "按章切分；第四节「高频题型速查」单独成片（计算题检索命中率高）"
+    },
+    {
+      "file": "08-考点-计算机网络核心考点.md",
+      "subject": "计算机网络",
+      "type": "exam_points",
+      "chars": 2820,
+      "source_urls": [
+        "https://kaoyan.koolearn.com/20250502/1823175.html",
+        "https://mtoutiao.xdf.cn/kaoyan/202608/15357284.html"
+      ],
+      "source_title": "2026 考研计算机知识点盘点：计算机网络 / 408 各科目重难点梳理",
+      "fetch_method": "内置抓取（WebFetch）",
+      "status": "success（2/2）",
+      "knowledge_points_hint": "32 条逐条知识点 + 五章难度定位 + 高频计算题型公式速查",
+      "suggested_chunking": "按层切分；第四节公式速查表需整表保留（跨行公式不可切）"
+    },
+    {
+      "file": "09-复习策略-四科重难点与精力分配.md",
+      "subject": "通用",
+      "type": "strategy",
+      "chars": 2671,
+      "source_urls": [
+        "https://mtoutiao.xdf.cn/kaoyan/202608/15357284.html",
+        "https://www.xdf.cn/274/202610/15460268.html"
+      ],
+      "source_title": "408 各科目重难点梳理 / 408 组成原理和操作系统怎么复习",
+      "fetch_method": "内置抓取（WebFetch）",
+      "status": "success（2/2）",
+      "knowledge_points_hint": "分值分布、四科特点、精力分配、三阶段安排、跨考前置课",
+      "suggested_chunking": "按节切分"
+    }
+  ],
+  "not_collected": [
+    {
+      "item": "教材全文（如计算机组成原理、数据结构教材正文）",
+      "reason": "受著作权保护，且未获授权；按合规要求不采集"
+    },
+    {
+      "item": "历年真题原文与解析（商业出版物）",
+      "reason": "属付费/授权内容，公开页面仅为零散转载，不保证准确与合法性"
+    },
+    {
+      "item": "https://www.axtky.com/news/202607/4257.html",
+      "reason": "本次抓取失败（WebFetch 本地回退被禁用），未取得全文；数据已由 xdf 大纲页完整覆盖"
+    },
+    {
+      "item": "微信公众号文章正文全文",
+      "reason": "仅通过搜索结果取得正文摘要，未逐篇抓取；其内容与已采集文件重复度高"
+    }
+  ]
+}

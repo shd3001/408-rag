@@ -1,0 +1,25 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# ---- 运行时产物（可重建，不进仓库）----
+# 下面两行是向量与关键词索引、上传临时目录，新机器上跑 build 会重新生成
+rag_local/store/
+rag_local/.uploads/
+*.log
+
+# ---- 备份与临时文件 ----
+.backup_*/
+*.bak
+*.tmp
+.DS_Store
+Thumbs.db
+
+# ---- 工作台本地产物（含会话记忆，留在本地）----
+.workbuddy/
+
+# ---- 本地环境 ----
+.env
+.env.*

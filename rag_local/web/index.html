@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>408 知识库控制台 · 本地 RAG</title>
+<meta name="description" content="本地运行的 408 考研知识库查询台：概念答疑、计算题分步、资料上传入库。">
+<!-- 展示字：Noto Serif SC（衬线，学术刊物感）；正文 Noto Sans SC；数据 IBM Plex Mono。
+     网络不可达时回退到系统宋体/黑体，版式不塌。 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles/tokens.css">
+<link rel="stylesheet" href="/styles/base.css">
+<link rel="stylesheet" href="/styles/components.css">
+</head>
+<body>
+<a class="sr-only" href="#main">跳到主内容</a>
+
+<header class="topbar reveal">
+  <div class="brand">
+    <span class="brand-num">408</span>
+    <span class="brand-name">知识库控制台</span>
+  </div>
+  <div class="topbar-meta">
+    <span>本地运行 · 资料不出本机</span>
+    <span id="engineState">问答引擎检查中…</span>
+  </div>
+  <div class="topbar-date" id="topDate">—</div>
+</header>
+
+<main class="shell" id="main">
+  <!-- 左：科目索引（不对称构成：窄栏 + 大号序号） -->
+  <aside class="rail reveal d1" aria-label="科目索引">
+    <div class="rail-title">科目</div>
+    <div id="railList">
+      <!-- JS 注入 -->
+    </div>
+    <div class="rail-divider"></div>
+    <div class="rail-title">怎么问</div>
+    <p class="rail-hint">
+      问「<b>区别</b>」→ 列出易混点<br>
+      问「<b>怎么算</b>」→ 分步推导<br>
+      问「<b>考不考</b>」→ 对照考纲范围
+    </p>
+
+    <div class="rail-divider"></div>
+    <div class="rail-title">最近问过</div>
+    <div class="rail-recent" id="recentList"></div>
+
+    <div class="rail-divider"></div>
+    <div class="rail-title">分值</div>
+    <div class="rail-weights" id="railWeights"></div>
+
+    <div class="rail-divider"></div>
+    <div class="rail-card" id="railCard">
+      <div class="rail-card-head"><span>速记</span><button type="button" id="cardNext" aria-label="换一条速记">↻</button></div>
+      <p class="rail-card-body" id="cardBody">—</p>
+    </div>
+
+    <div class="rail-foot">
+      <span id="railUpdated">语料更新 —</span><br>
+      <span>Ctrl+Enter 发送 · Esc 收原文</span>
+    </div>
+  </aside>
+
+  <!-- 中：问答台 -->
+  <section class="stage reveal d2">
+    <div class="stage-head">
+      <h1 class="stage-title">问答</h1>
+      <div class="stage-count">
+        <span id="countLine">— 篇资料 · — 段知识</span>
+      </div>
+    </div>
+
+    <form class="ask" id="askForm">
+      <label class="sr-only" for="q">输入你的 408 问题</label>
+      <textarea id="q" name="q" rows="3" placeholder="例：进程和线程的区别是什么？　/　Cache 组相联的命中率怎么算？　/　B+ 树为什么适合做索引？" autocomplete="off" spellcheck="false"></textarea>
+      <div class="ask-foot">
+        <span class="ask-hint" id="askHint">⌘ / Ctrl + Enter 发送 · 只答资料里有的内容</span>
+        <div class="ask-actions">
+          <button type="button" class="btn btn-ghost" id="clearBtn">清空</button>
+          <button type="submit" class="btn btn-primary" id="sendBtn">发 送</button>
+        </div>
+      </div>
+    </form>
+
+    <!-- 示例问题：每次提问后自动换一批，也可点「换一批」手动换 -->
+    <div class="chips" id="chips" aria-label="示例问题"></div>
+
+    <article class="answer" id="answer" aria-live="polite" aria-busy="false">
+      <div class="empty" id="emptyState">
+        <p class="empty-lead">知识库现有 <b id="emptyChunks">—</b> 段资料、约 <b id="emptyChars">—</b> 字。</p>
+        <p>问概念，回答按「定义 → 易混辨析 → 常见考法 → 出处」四段展开；问计算，先确认资料里有没有对应公式，没有就直接说资料未覆盖，不编数值。答案后的上标数字可点开原文。</p>
+      </div>
+
+      <div id="answerBody" hidden>
+        <div class="answer-meta" id="answerMeta"></div>
+        <div class="prose" id="prose"></div>
+        <div id="notices"></div>
+        <div class="cites" id="cites"></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 右：资料坞 -->
+  <aside class="dock reveal d3" aria-label="资料与状态">
+    <div class="dock-block">
+      <div class="dock-title"><b>上传资料</b><span id="uploadHint">PDF · DOCX · TXT</span></div>
+      <div class="drop" id="drop">
+        <span class="drop-main">把讲义拖进来，或点此选择文件</span>
+        <span class="drop-sub">上传后自动整理进知识库，无需其它操作</span>
+        <input type="file" id="fileInput" accept=".pdf,.docx,.txt,.md,.markdown" multiple>
+      </div>
+
+      <!-- 上传规范：既是提示，也是软门槛（未确认不允许上传） -->
+      <div class="rules" id="rules">
+        <div class="rules-title"><span>上传规范 / RULES</span><span>6 条</span></div>
+        <ol>
+          <li><b>文件名带科目</b>，如「数据结构-树与二叉树-讲义.pdf」，识别更准</li>
+          <li><b>保留章节标题</b>（第X章 / 一、二、），回答才能定位到具体章节</li>
+          <li><b>先脱敏再传</b>：姓名、手机号、学号、院校与机构名</li>
+          <li><b>只传本人合法持有</b>的资料，不传他人付费课程与盗版教材</li>
+          <li><b>扫描件先转成可复制的文字</b>，纯图片 PDF 读不出内容</li>
+          <li>单文件 <b>≤ 60MB</b>，支持 PDF / DOCX / TXT / MD</li>
+        </ol>
+        <label class="consent">
+          <input type="checkbox" id="consent">
+          <span>我已确认：资料为本人合法持有，且已去除姓名、电话、学号与机构名</span>
+        </label>
+      </div>
+
+      <div id="jobBox"></div>
+    </div>
+
+    <div class="dock-block">
+      <div class="dock-title"><b>资料库</b><span id="docCount">—</span></div>
+      <div id="docList"></div>
+    </div>
+
+    <div class="dock-block">
+      <div class="dock-title"><b>规模</b></div>
+      <div class="metrics">
+        <div class="metric"><div class="num" id="mDocs">—</div><div class="lab">篇资料</div></div>
+        <div class="metric"><div class="num" id="mSeg">—</div><div class="lab">段知识</div></div>
+        <div class="metric"><div class="num" id="mChars">—</div><div class="lab">总字数</div></div>
+      </div>
+    </div>
+
+  </aside>
+</main>
+
+<!-- 原文抽屉 -->
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="原文片段" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <div class="drawer-title" id="drawerTitle">原文片段</div>
+      <div class="drawer-sub" id="drawerSub"></div>
+    </div>
+    <button class="drawer-close" id="drawerClose" aria-label="关闭原文">
+      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 2l12 12M14 2L2 14" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+    </button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot">
+    <span id="drawerFile"></span>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/scripts/main.js" defer></script>
+</body>
+</html>
